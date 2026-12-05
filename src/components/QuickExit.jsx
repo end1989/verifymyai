@@ -1,31 +1,47 @@
 import { useEffect } from 'react'
 
+// A boring, ordinary Google search as a visual "shield".
+const SAFE_URL = `https://www.google.com/search?q=${encodeURIComponent('hard boiled egg time chart')}`
+
+// <input> types you don't type into: Esc on these is not part of typing.
+const NON_TEXT_INPUT_TYPES = new Set([
+  'button', 'checkbox', 'color', 'file', 'image', 'radio', 'range', 'reset', 'submit',
+])
+
+function isTextEntry(el) {
+  if (!el || !el.tagName) return false
+  if (el.isContentEditable) return true
+  if (el.tagName === 'TEXTAREA') return true
+  if (el.tagName === 'INPUT') return !NON_TEXT_INPUT_TYPES.has(el.type)
+  return false
+}
+
 function quickExit() {
-  // Clear anything we might have in sessionStorage/localStorage
+  // Saved preferences (theme, install-prompt dismissal) are evidence of a past visit.
   try {
     sessionStorage.clear()
+    localStorage.clear()
   } catch { /* ignore */ }
 
-  // Overwrite the current history entry so the back button doesn't show this site.
-  // Redirect to a boring, ordinary Google search as a visual "shield".
-  const SAFE_SEARCH_QUERY = 'hard boiled egg time chart'
-  const safeUrl = `https://www.google.com/search?q=${encodeURIComponent(SAFE_SEARCH_QUERY)}`
-  try {
-    window.history.replaceState(null, '', safeUrl)
-    // Push several entries so even aggressive back-button clicking lands on Google
-    for (let i = 0; i < 10; i++) {
-      window.history.pushState(null, '', safeUrl)
-    }
-  } catch { /* cross-origin may block this -- that's ok, replace below handles it */ }
-
-  // Navigate away -- replace so the current entry is overwritten
-  window.location.replace(safeUrl)
+  // Replace this tab's current history entry, so the back button doesn't return here.
+  // That is all a web page can do. No browser API lets a site remove its visit from
+  // the browser's history list, and history.pushState/replaceState throw a
+  // SecurityError for a cross-origin URL like this one. TrustPact tells users so.
+  window.location.replace(SAFE_URL)
 }
 
 export default function QuickExit() {
   useEffect(() => {
     function handleKey(e) {
-      if (e.key === 'Escape') quickExit()
+      if (e.key !== 'Escape' || e.isComposing) return
+      // In a text field Esc is often reflex (dismissing autocomplete, say), and exiting
+      // would destroy the audit in progress. The first Esc leaves the field; with focus
+      // out of it, the next Esc exits.
+      if (isTextEntry(e.target)) {
+        e.target.blur()
+        return
+      }
+      quickExit()
     }
     document.addEventListener('keydown', handleKey)
     return () => document.removeEventListener('keydown', handleKey)
