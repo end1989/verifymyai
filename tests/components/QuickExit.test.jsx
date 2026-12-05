@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import QuickExit from '../../src/components/QuickExit'
+import { consumeEscape } from '../../src/utils/escapeKey'
 
 describe('QuickExit', () => {
   let replaceSpy
@@ -64,13 +65,28 @@ describe('QuickExit', () => {
     replaceStateSpy.mockRestore()
   })
 
-  it('does not exit when another component has already handled Escape, such as an overlay closing', () => {
-    const claim = (e) => { if (e.key === 'Escape') e.preventDefault() }
+  it('does not exit when an app component has consumed the Escape, such as an overlay closing', () => {
+    const claim = (e) => { if (e.key === 'Escape') consumeEscape(e) }
     window.addEventListener('keydown', claim, true)
-    render(<QuickExit />)
-    fireEvent.keyDown(document.body, { key: 'Escape' })
-    expect(replaceSpy).not.toHaveBeenCalled()
-    window.removeEventListener('keydown', claim, true)
+    try {
+      render(<QuickExit />)
+      fireEvent.keyDown(document.body, { key: 'Escape' })
+      expect(replaceSpy).not.toHaveBeenCalled()
+    } finally {
+      window.removeEventListener('keydown', claim, true)
+    }
+  })
+
+  it('still exits when code outside the app, such as an extension, calls preventDefault on Escape', () => {
+    const outsider = (e) => { if (e.key === 'Escape') e.preventDefault() }
+    window.addEventListener('keydown', outsider, true)
+    try {
+      render(<QuickExit />)
+      fireEvent.keyDown(document.body, { key: 'Escape' })
+      expect(replaceSpy).toHaveBeenCalledTimes(1)
+    } finally {
+      window.removeEventListener('keydown', outsider, true)
+    }
   })
 
   describe('Escape while typing', () => {

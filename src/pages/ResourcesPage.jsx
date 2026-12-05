@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { resourceCategories } from '../data/comprehensiveResources'
+import { consumeEscape } from '../utils/escapeKey'
 
 export default function ResourcesPage({ onClose, initialCategory = null }) {
   const [expandedCategory, setExpandedCategory] = useState(initialCategory)
@@ -25,12 +26,12 @@ export default function ResourcesPage({ onClose, initialCategory = null }) {
   }, [initialCategory])
 
   // Escape to close + focus trap. Listening in the capture phase on window runs this
-  // before QuickExit's Esc handler, and preventDefault tells QuickExit the key was
-  // handled, so closing the overlay doesn't also leave the site. The Exit button
+  // before QuickExit's Esc handler, and consumeEscape tells QuickExit the key was
+  // used, so closing the overlay doesn't also leave the site. The Exit button
   // stays visible above the overlay, and the next Esc exits.
   const handleKeyDown = useCallback((e) => {
     if (e.key === 'Escape') {
-      e.preventDefault()
+      consumeEscape(e)
       onClose()
       return
     }
