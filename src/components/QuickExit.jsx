@@ -17,9 +17,10 @@ function isTextEntry(el) {
 }
 
 function quickExit() {
-  // localStorage holds only the theme and install-prompt preferences, and is left alone.
+  // Saved preferences (theme, install-prompt dismissal) are evidence of a past visit.
   try {
     sessionStorage.clear()
+    localStorage.clear()
   } catch { /* ignore */ }
 
   // Replace this tab's current history entry, so the back button doesn't return here.

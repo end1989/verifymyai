@@ -13,7 +13,7 @@ React 19 + Vite 7 + Tailwind CSS 4. No backend, no database, no API keys. Static
 ```bash
 npm install              # Install dependencies
 npm run dev              # Dev server at localhost:5173
-npm test                 # Run all tests (116 tests)
+npm test                 # Run all tests (117 tests)
 npx vitest run tests/pages/AuditFlow.test.jsx  # Single test file
 npm run build            # Production build to dist/
 npm run lint             # ESLint
@@ -36,7 +36,7 @@ Wizard-based SPA with steps: landing → platform → audit → results → evid
 This tool is built for people who may be in danger. Do NOT break these:
 
 - **Tab title must stay "Safety Resource"** — see `index.html`
-- **Emergency Exit (QuickExit.jsx)** — Shield button clears sessionStorage and `location.replace`s to an innocuous Google search, so the back button doesn't return here. Esc triggers it, except in a text field: there the first Esc leaves the field (so a reflexive Esc can't wipe an audit) and the second exits.
+- **Emergency Exit (QuickExit.jsx)** — Shield button clears sessionStorage and localStorage and `location.replace`s to an innocuous Google search, so the back button doesn't return here. Esc triggers it, except in a text field: there the first Esc leaves the field (so a reflexive Esc can't wipe an audit) and the second exits.
 - **Exit cannot erase browser history, and the site must say so** — no web API removes a visit from the history list. TrustPact tells users and points them to a private window. Don't reintroduce `history.pushState`/`replaceState` here: they throw a SecurityError for a cross-origin URL.
 - **Zero tracking** — No analytics, no cookies, no external requests. Everything runs in-browser.
 - **Crisis resources always visible** — CrisisResources.jsx is rendered on every page
@@ -51,7 +51,7 @@ This tool is built for people who may be in danger. Do NOT break these:
 
 ## Testing
 
-Vitest + React Testing Library + jsdom. Setup in `tests/setup.js` (stubs `localStorage` + `matchMedia`). Test files mirror src structure in `tests/`. Currently 116 tests across 24 test files.
+Vitest + React Testing Library + jsdom. Setup in `tests/setup.js` (stubs `localStorage` + `matchMedia`). Test files mirror src structure in `tests/`. Currently 117 tests across 24 test files.
 
 ## Deployment
 

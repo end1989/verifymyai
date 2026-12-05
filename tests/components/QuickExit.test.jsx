@@ -31,6 +31,14 @@ describe('QuickExit', () => {
     expect(replaceSpy).toHaveBeenCalledWith('https://www.google.com/search?q=hard%20boiled%20egg%20time%20chart')
   })
 
+  it('clears saved preferences from localStorage so they leave no trace of the visit', () => {
+    localStorage.setItem('theme', 'dark')
+    localStorage.setItem('pwa-install-dismissed', '1')
+    render(<QuickExit />)
+    fireEvent.click(screen.getByRole('button', { name: /leave this site/i }))
+    expect(localStorage.length).toBe(0)
+  })
+
   it('does not call the history API, which throws for cross-origin URLs and cannot scrub anything', () => {
     const pushSpy = vi.spyOn(window.history, 'pushState')
     const replaceStateSpy = vi.spyOn(window.history, 'replaceState')
