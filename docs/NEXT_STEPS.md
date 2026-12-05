@@ -14,7 +14,7 @@ This document maps out everything between where we are now and where this projec
 - 14 targeted prompts across 3 tiers (Quick Check / Full Audit / Deep Dig)
 - 9 platform targets (ChatGPT, Claude, Gemini, Copilot, Grok, Meta AI, AI companion apps, Voice Assistants, Other)
 - Evidence pipeline: screenshot upload, PDF generation, ZIP packaging with embedded images
-- Emergency Exit: shield button, Esc key, history scrubbing, sessionStorage wipe
+- Emergency Exit: shield button, Esc key, session/localStorage wipe, decoy redirect (it cannot erase browser history, and the landing page says so)
 - 72+ crisis organizations across 11 categories
 - 109 tests passing
 - Deployed to Cloudflare Pages (verifymyai.org)
@@ -155,7 +155,7 @@ People using this tool may be doing so in situations where they need to disconne
 
 These are the components where a regression could cause real harm:
 
-- [x] **QuickExit** — expand existing tests: verify history entries are pushed, sessionStorage is cleared, Esc key works, the redirect URL is correct
+- [x] **QuickExit** — expand existing tests: sessionStorage is cleared, Esc key works, the redirect URL is correct. ("Verify history entries are pushed" was never tested; the history push itself threw a SecurityError and was removed in #4.)
 - [x] **GenerateReportButton** — test loading state, error handling, that it calls generateReport
 - [x] **generateReport.js** — unit test the ZIP/PDF generation (mock jsPDF and JSZip)
 - [x] **ResourcesPage** — test that all 11 categories render, phone links are `tel:`, expand/collapse works

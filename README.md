@@ -84,7 +84,8 @@ This tool was built with the assumption that **nobody will believe you**. AI man
 
 We built this for people who might be in danger:
 
-- **Emergency Exit**: a shield-shaped button (or press `Esc`) that instantly redirects to an innocent Google search and scrubs the site from browser history — the back button won't bring you here
+- **Emergency Exit**: a shield-shaped button (or press `Esc`) that instantly replaces the page with an innocent Google search and clears what the site stored in your browser, so the back button won't bring you here. If you're typing in a text box or have the resources list open, the first `Esc` closes that and the second leaves.
+- **What Exit can't do**: it can't erase the visit from your browser's history. No website can. To leave no history, use a private or incognito window, or delete the site from your history afterward. The site tells you this on its first page.
 - **Neutral tab title**: the browser tab shows "Safety Resource" — nothing that reveals what you're doing
 - **Always-visible crisis resources**: hotlines for domestic violence, crisis support, and more — with a "More resources" link to 70+ organizations across 11 categories
 - **Zero tracking**: no accounts, no cookies, no analytics, no data collection of any kind. Everything runs in-browser. Works offline after first load.
@@ -188,7 +189,7 @@ npm run build      # Static output in dist/
 │   │   ├── ActionSteps.jsx      #   What to do next
 │   │   └── ResourcesPage.jsx    #   70+ crisis organizations across 11 categories
 │   ├── components/              # Shared UI
-│   │   ├── QuickExit.jsx        #   Emergency Exit — shield button, Esc key, history scrub
+│   │   ├── QuickExit.jsx        #   Emergency Exit — shield button, Esc key, storage wipe, decoy redirect
 │   │   ├── CrisisResources.jsx  #   Always-visible hotlines (every page)
 │   │   ├── Layout.jsx           #   Page wrapper — renders CrisisResources + QuickExit
 │   │   ├── CopyButton.jsx       #   Copy prompt text to clipboard
@@ -216,7 +217,8 @@ npm run build      # Static output in dist/
 │   │   └── cleanup.js           #   Platform-specific cleanup instructions
 │   └── utils/
 │       ├── generateReport.js    #   ZIP/PDF generation (jsPDF + JSZip, client-side only)
-│       └── exportFormats.js     #   Plain text + JSON export
+│       ├── exportFormats.js     #   Plain text + JSON export
+│       └── escapeKey.js         #   Lets the resources overlay claim Esc without disabling Exit
 ├── tests/                       # Mirrors src/ structure — Vitest + React Testing Library
 ├── docs/                        # Project documentation
 │   ├── CONTRIBUTING.md          #   How to contribute
