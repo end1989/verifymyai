@@ -64,6 +64,15 @@ describe('QuickExit', () => {
     replaceStateSpy.mockRestore()
   })
 
+  it('does not exit when another component has already handled Escape, such as an overlay closing', () => {
+    const claim = (e) => { if (e.key === 'Escape') e.preventDefault() }
+    window.addEventListener('keydown', claim, true)
+    render(<QuickExit />)
+    fireEvent.keyDown(document.body, { key: 'Escape' })
+    expect(replaceSpy).not.toHaveBeenCalled()
+    window.removeEventListener('keydown', claim, true)
+  })
+
   describe('Escape while typing', () => {
     it.each([
       ['textarea', () => document.createElement('textarea')],
