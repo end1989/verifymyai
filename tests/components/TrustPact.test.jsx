@@ -24,4 +24,10 @@ describe('TrustPact', () => {
     render(<TrustPact />)
     expect(screen.getByText(/emergency exit/i)).toBeInTheDocument()
   })
+
+  it('is honest that Exit cannot erase the visit from browser history, and offers a private window', () => {
+    render(<TrustPact />)
+    expect(screen.getByText(/can't remove this visit from your browser's history/i)).toBeInTheDocument()
+    expect(screen.getByText(/private or incognito window/i)).toBeInTheDocument()
+  })
 })
