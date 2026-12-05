@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { isEscapeConsumed } from '../utils/escapeKey'
 
 // A boring, ordinary Google search as a visual "shield".
 const SAFE_URL = `https://www.google.com/search?q=${encodeURIComponent('hard boiled egg time chart')}`
@@ -33,8 +34,9 @@ export default function QuickExit() {
   useEffect(() => {
     function handleKey(e) {
       // A component that uses Esc itself (the resources overlay closes on it) handles
-      // the key first and calls preventDefault; leave that press to it.
-      if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented) return
+      // the key first and marks it with consumeEscape; leave that press to it. Not
+      // e.defaultPrevented: code outside the app, such as an extension, can set that.
+      if (e.key !== 'Escape' || e.isComposing || isEscapeConsumed(e)) return
       // In a text field Esc is often reflex (dismissing autocomplete, say), and exiting
       // would destroy the audit in progress. The first Esc leaves the field; with focus
       // out of it, the next Esc exits.
