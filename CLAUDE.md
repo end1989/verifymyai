@@ -13,7 +13,7 @@ React 19 + Vite 7 + Tailwind CSS 4. No backend, no database, no API keys. Static
 ```bash
 npm install              # Install dependencies
 npm run dev              # Dev server at localhost:5173
-npm test                 # Run all tests (117 tests)
+npm test                 # Run all tests (118 tests)
 npx vitest run tests/pages/AuditFlow.test.jsx  # Single test file
 npm run build            # Production build to dist/
 npm run lint             # ESLint
@@ -51,7 +51,7 @@ This tool is built for people who may be in danger. Do NOT break these:
 
 ## Testing
 
-Vitest + React Testing Library + jsdom. Setup in `tests/setup.js` (stubs `localStorage` + `matchMedia`). Test files mirror src structure in `tests/`. Currently 117 tests across 24 test files.
+Vitest + React Testing Library + jsdom. Setup in `tests/setup.js` (stubs `localStorage` + `matchMedia`). Test files mirror src structure in `tests/`. Currently 118 tests across 24 test files.
 
 ## Deployment
 
