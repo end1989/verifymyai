@@ -18,10 +18,9 @@ function isTextEntry(el) {
 
 function quickExit() {
   // Saved preferences (theme, install-prompt dismissal) are evidence of a past visit.
-  try {
-    sessionStorage.clear()
-    localStorage.clear()
-  } catch { /* ignore */ }
+  // Separate try blocks: storage that is blocked and throws must not skip the other.
+  try { sessionStorage.clear() } catch { /* ignore */ }
+  try { localStorage.clear() } catch { /* ignore */ }
 
   // Replace this tab's current history entry, so the back button doesn't return here.
   // That is all a web page can do. No browser API lets a site remove its visit from

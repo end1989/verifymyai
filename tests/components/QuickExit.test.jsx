@@ -39,6 +39,19 @@ describe('QuickExit', () => {
     expect(localStorage.length).toBe(0)
   })
 
+  it('still clears localStorage and exits when sessionStorage throws', () => {
+    localStorage.setItem('theme', 'dark')
+    const blocked = vi.spyOn(Storage.prototype, 'clear').mockImplementation(() => {
+      throw new DOMException('storage blocked', 'SecurityError')
+    })
+    render(<QuickExit />)
+    fireEvent.click(screen.getByRole('button', { name: /leave this site/i }))
+    expect(blocked).toHaveBeenCalled()
+    expect(localStorage.length).toBe(0)
+    expect(replaceSpy).toHaveBeenCalled()
+    blocked.mockRestore()
+  })
+
   it('does not call the history API, which throws for cross-origin URLs and cannot scrub anything', () => {
     const pushSpy = vi.spyOn(window.history, 'pushState')
     const replaceStateSpy = vi.spyOn(window.history, 'replaceState')
