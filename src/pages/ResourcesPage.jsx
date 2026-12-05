@@ -24,9 +24,13 @@ export default function ResourcesPage({ onClose, initialCategory = null }) {
     }
   }, [initialCategory])
 
-  // Escape to close + focus trap
+  // Escape to close + focus trap. Listening in the capture phase on window runs this
+  // before QuickExit's Esc handler, and preventDefault tells QuickExit the key was
+  // handled, so closing the overlay doesn't also leave the site. The Exit button
+  // stays visible above the overlay, and the next Esc exits.
   const handleKeyDown = useCallback((e) => {
     if (e.key === 'Escape') {
+      e.preventDefault()
       onClose()
       return
     }
@@ -51,8 +55,8 @@ export default function ResourcesPage({ onClose, initialCategory = null }) {
   }, [onClose])
 
   useEffect(() => {
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
+    window.addEventListener('keydown', handleKeyDown, true)
+    return () => window.removeEventListener('keydown', handleKeyDown, true)
   }, [handleKeyDown])
 
   return (
